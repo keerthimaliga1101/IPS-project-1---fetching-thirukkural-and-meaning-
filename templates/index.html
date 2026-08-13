@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ta">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>திருக்குறள் தேடல்</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>திருக்குறள்</h1>
+
+        <p class="subtitle">
+            குறள் எண்ணை உள்ளிட்டு திருக்குறளையும் அதன் பொருளையும் அறியுங்கள்
+        </p>
+
+        <form method="POST">
+
+            <input
+                type="number"
+                name="number"
+                placeholder="குறள் எண் (1 - 1330)"
+                min="1"
+                max="1330"
+                required
+            >
+
+            <button type="submit">
+                தேடுக
+            </button>
+
+        </form>
+
+
+        {% if error %}
+
+            <div class="error">
+                {{ error }}
+            </div>
+
+        {% endif %}
+
+
+        {% if kural %}
+
+            <div class="result">
+
+                <h2>
+                    திருக்குறள் {{ number }}
+                </h2>
+
+                <div class="kural">
+
+                    <p>
+                        {{ kural[0] }}
+                    </p>
+
+                    <p>
+                        {{ kural[1] }}
+                    </p>
+
+                </div>
+
+
+                <h3>பொருள்</h3>
+
+                <p class="meaning">
+                    {{ meaning }}
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
